@@ -1,0 +1,10 @@
+<h2>Completed Tasks</h2>
+<a href="{% url 'task_list' %}">Back to Tasks</a>
+
+<ul>
+{% for task in tasks %}
+  <li>{{ task.title }}</li>
+{% empty %}
+  <li>No completed tasks</li>
+{% endfor %}
+</ul>

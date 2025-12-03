@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body {
+            background: #f2f2f2;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .form-container {
+            background: #fff;
+            padding: 25px 30px;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        h2 { text-align: center; margin-bottom: 15px; }
+        form input, form button {
+            width: 100%;
+            padding: 8px 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+        form button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        form button:hover { background: #45a049; }
+        .show-password {
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #4CAF50;
+            text-decoration: none;
+        }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Login</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.username.label_tag }} {{ form.username }}
+            {% if form.username.errors %} {{ form.username.errors }} {% endif %}
+
+            {{ form.password.label_tag }} {{ form.password }}
+            {% if form.password.errors %} {{ form.password.errors }} {% endif %}
+
+            <label class="show-password">
+                <input type="checkbox" id="showPassword"> Show Password
+            </label>
+
+            <button type="submit">Login</button>
+        </form>
+        <a href="{% url 'register' %}">Don't have an account? Register</a>
+    </div>
+
+    <script>
+        const showPassword = document.getElementById('showPassword');
+        const password = document.getElementById('id_password');
+
+        showPassword.addEventListener('change', () => {
+            password.type = showPassword.checked ? 'text' : 'password';
+        });
+    </script>
+</body>
+</html>
